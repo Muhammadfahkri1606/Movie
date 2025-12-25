@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonton Film Gratis</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; background-color: #000; overflow: hidden; font-family: sans-serif; }
+        
+        /* Wadah Video Full Screen */
+        #video-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* Pesan Jika Link Kosong */
+        #pesan-kosong {
+            display: none; color: white; text-align: center;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+        .kotak { border: 1px solid #333; padding: 20px; border-radius: 10px; background: #111; }
+        h1 { color: #e50914; }
+    </style>
+</head>
+<body>
+
+    <div id="iklan-area">
+        </div>
+
+    <div id="video-container"></div>
+
+    <div id="pesan-kosong">
+        <div class="kotak">
+            <h1>STREAMING PLAYER</h1>
+            <p>Link tidak ditemukan.</p>
+            <small>Gunakan format: ?v=LINK_HYDRAX</small>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIKA JAVASCRIPT (PENGGANTI CLOUDFLARE) ---
+        
+        // 1. Ambil URL Parameter '?v='
+        const params = new URLSearchParams(window.location.search);
+        const videoLink = params.get('v');
+        const container = document.getElementById('video-container');
+        const pesan = document.getElementById('pesan-kosong');
+
+        if (videoLink) {
+            // 2. Jika ada link, cek apakah itu ID saja atau Link Full
+            let srcUrl = videoLink;
+
+            // Logika deteksi ID sederhana
+            if (!videoLink.startsWith('http')) {
+                // Jika cuma ID (misal: p_aiGKhrq), anggap StreamSB
+                srcUrl = 'https://streamsb.net/e/' + videoLink;
+            }
+
+            // 3. Tampilkan Iframe
+            container.innerHTML = `<iframe src="${srcUrl}" allowfullscreen></iframe>`;
+        } else {
+            // 4. Jika kosong, tampilkan pesan home
+            pesan.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
