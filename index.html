@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIE STREAM - Nonton Gratis</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2503/2503508.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo"><i class="fa-solid fa-play"></i> MOVIE<span>STREAM</span></a>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="video-wrapper">
+                <div id="player-area"></div>
+                
+                <div id="midRoll" class="ad-overlay">
+                    <div class="ad-box">
+                        <button class="close-btn" onclick="document.getElementById('midRoll').style.display='none'">TUTUP IKLAN</button>
+                        <div class="ad-placeholder">IKLAN 20 MENIT</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-info">
+                <h1 id="video-title">Menunggu Link...</h1>
+                <p style="color:#aaa; font-size:14px;">Selamat datang di Movie Stream. Nonton tanpa gangguan.</p>
+                
+                <div class="ad-banner">
+                    TEMPAT IKLAN BANNER (728x90)
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="donation-box">
+                <h3><i class="fa-solid fa-crown"></i> REQUEST FILM</h3>
+                <p style="font-size:14px; color:#ccc;">Film tidak ditemukan? Dukung kami dengan donasi!</p>
+                
+                <a href="https://saweria.co/USERNAME_KAMU" target="_blank" class="btn-donate">
+                    <i class="fa-solid fa-hand-holding-dollar"></i> DONASI SEKARANG
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
